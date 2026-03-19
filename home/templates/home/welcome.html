@@ -3,9 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>LMS Platform</title>
+    <style>
+        :root {
+            --bg: #0a1220;
+            --panel: #111b2f;
+            --panel-2: #172844;
+            --text: #eaf1ff;
+            --muted: #9bb0d1;
+            --accent: #3cc8ff;
+            --accent-2: #3ff0b7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at 20% 20%, #16325b, var(--bg) 55%);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: min(900px, 100%);
+            background: linear-gradient(135deg, var(--panel), var(--panel-2));
+            border: 1px solid #2b446b;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .grid {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .tile {
+            border: 1px solid #2d4a75;
+            border-radius: 12px;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .label {
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            margin-bottom: 4px;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .hint {
+            margin-top: 18px;
+            font-size: 0.95rem;
+        }
+    </style>
 </head>
 <body>
-    
+    <main class="card">
+        <h1>LMS Platform is Running</h1>
+        <p>This is the backend landing page. Use the links below to access API and admin tools.</p>
+
+        <section class="grid">
+            <a class="tile" href="/api/docs/">
+                <div class="label">API</div>
+                <div class="title">Swagger Docs</div>
+                <p>Explore and test endpoints interactively.</p>
+            </a>
+
+            <a class="tile" href="/api/v1/courses/">
+                <div class="label">API v1</div>
+                <div class="title">Courses Endpoint</div>
+                <p>Public course listing endpoint.</p>
+            </a>
+
+            <a class="tile" href="/admin/">
+                <div class="label">Admin</div>
+                <div class="title">Django Admin</div>
+                <p>Manage users, courses, payments, and more.</p>
+            </a>
+
+            <a class="tile" href="/admin/dashboard/">
+                <div class="label">Admin</div>
+                <div class="title">Platform Dashboard</div>
+                <p>Quick totals for users, revenue, and active courses.</p>
+            </a>
+        </section>
+
+        <p class="hint">If you expected a frontend app, this project currently ships a backend API plus admin interface.</p>
+    </main>
 </body>
 </html>
