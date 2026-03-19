@@ -1,5 +1,5 @@
 """
-WSGI config for smartnotes project.
+WSGI config for lms_platform project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'smartnotes.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'lms_platform.settings.dev')
 
 application = get_wsgi_application()

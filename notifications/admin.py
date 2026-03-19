@@ -1,3 +1,10 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import NotificationLog
+
+
+@admin.register(NotificationLog)
+class NotificationLogAdmin(admin.ModelAdmin):
+	list_display = ("user", "subject", "channel", "status", "created_at")
+	list_filter = ("channel", "status")
+	search_fields = ("user__email", "subject")
